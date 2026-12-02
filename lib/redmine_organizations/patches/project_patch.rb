@@ -59,7 +59,10 @@ class Project
         role = user.builtin_role
         if role.allowed_to?(permission, oauth_scope)
           s = public_projects_condition(user)
-          if user.id
+          # The subquery is not needed when project_ids_by_role is empty: the
+          # user and the builtin group have no memberships, so it would return
+          # nothing
+          if user.id && user.project_ids_by_role.any?
             group = role.anonymous? ? Group.anonymous : Group.non_member
             principal_ids = [user.id, group.id].compact
             s =

@@ -16,8 +16,7 @@
           issue_organizations.push({id: '<%= organization.id %>', text: '<%= organization.name_with_parents %>'});
           <% end %>
           $("#issue_organization_ids").select2({
-              containerCss: {width: '500px', minwidth: '500px'},
-              width: 'style',
+              width: '500px',
               data: issue_organizations,
               minimumInputLength: 3,
               language: {

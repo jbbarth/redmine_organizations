@@ -8,6 +8,9 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     name: ${{ github.workflow }} ${{ matrix.db }} ruby-${{ matrix.ruby }}
@@ -21,7 +24,7 @@ jobs:
 
     services:
       postgres:
-        image: postgres:13
+        image: postgres:18
         env:
           POSTGRES_DB: redmine
           POSTGRES_USER: postgres
