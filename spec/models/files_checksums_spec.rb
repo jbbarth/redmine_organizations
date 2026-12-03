@@ -8,8 +8,8 @@ describe "FilesChecksums" do
   end
 
   it "ensures the project patch file is up to date" do
-    # 6.1.6, 7.0.3 and trunk checksums (the self.allowed_to_condition method is completely overridden and should be reviewed if this test breaks)
-    assert_checksum %w(2eaaee29da4d7f107041eb980d5e2758 fed61ab1b799547ed620f7eab1383f0a), "app/models/project.rb"
+    # 6.1.7, 7.0.4 and trunk checksums (the self.allowed_to_condition method is completely overridden and should be reviewed if this test breaks)
+    assert_checksum %w(89b362fd5368c72a00a94998866de6bf c86d38b5a5a3325524bcab707e6f2379), "app/models/project.rb"
   end
 
 end
